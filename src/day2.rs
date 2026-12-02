@@ -1,44 +1,42 @@
 use std::{collections::HashMap, fs};
 
-pub fn solve_1() -> i32 {
-    fs::read_to_string("src/day2.txt")
+const LETTER_ORDER: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
+
+fn mapping(a: char) -> i32 {
+    LETTER_ORDER
+        .iter()
+        .enumerate()
+        .find(|(_, x)| **x == a)
+        .unwrap_or((99, &'z'))
+        .0
+        .try_into()
         .unwrap()
-        .chars()
+}
+
+fn distance(a: char, b: char) -> i32 {
+    let mut distance = mapping(b) - mapping(a);
+    if distance <= 0 {
+        distance += LETTER_ORDER.len() as i32;
+    }
+    distance
+}
+
+pub fn solve_1() -> i32 {
+            let input =
+    fs::read_to_string("src/day2.txt")
+                .unwrap()
+                .chars()
+        .collect::<Vec<_>>();
+    ['r']
+        .iter()
+        .chain(
+            input.iter()
+        )
+        .filter(|x| LETTER_ORDER.contains(x))
         .collect::<Vec<_>>()
         .windows(2)
-        .inspect(|x| println!("{:?},", x))
-        .count() as i32
-}
-
-pub fn solve_2() -> i32 {
-    let mut list = fs::read_to_string("src/day1.txt")
-        .unwrap()
-        .lines()
-        .map(|x| x.parse::<i32>().expect("All lines should be numbers"))
-        .fold(HashMap::new(), |mut acc: HashMap<i32, i32>, x| {
-            let mut count = *acc.get(&x).unwrap_or(&0);
-            count += 1;
-            acc.insert(x, count);
-            acc
-        })
-        .into_iter()
-        .collect::<Vec<_>>();
-    list.sort_by_key(|a| a.1);
-    list.iter().take(3).fold(1, |acc, e| acc * e.0)
-}
-
-// without hash map
-pub fn solve_3() -> i32 {
-    let mut list = fs::read_to_string("src/day1.txt")
-        .unwrap()
-        .lines()
-        .map(|x| x.parse::<i32>().expect("All lines should be numbers"))
-        .collect::<Vec<_>>();
-    list.sort();
-    let mut list2 = list
-        .chunk_by(|a, b| a == b)
-        .map(|x| (x.first().expect("Will be at least one"), x.len()))
-        .collect::<Vec<_>>();
-    list2.sort_by_key(|a| a.1);
-    list2.iter().take(3).fold(1, |acc, e| acc * e.0)
+        .map(|x| (x, distance(*x[0], *x[1])))
+        //.inspect(|x| println!("{x:?}"))
+        .map(|x| x.1)
+        .sum()
 }
