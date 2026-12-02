@@ -47,6 +47,7 @@ pub fn solve_2() -> i32 {
 }
 
 // without hash map
+#[allow(dead_code)]
 pub fn solve_3() -> i32 {
     let mut list = fs::read_to_string("src/day1.txt")
         .unwrap()
