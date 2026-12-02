@@ -1,4 +1,4 @@
-use std::{collections::HashMap, fs};
+use std::fs;
 
 const LETTER_ORDER: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
 
