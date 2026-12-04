@@ -1,9 +1,11 @@
 mod day1;
 mod day2;
 mod day3;
+mod day4;
 
 fn main() {
-    println!("Hello, world {} {}", day1::solve_1(), day1::solve_2());
-    println!("Hello, world {} {}", day2::solve_1(), day2::solve_2());
-    println!("Hello, world {} {}", day3::part1(), day3::part2());
+    println!("Day1 {} {}", day1::solve_1(), day1::solve_2());
+    println!("Day2 {} {}", day2::solve_1(), day2::solve_2());
+    println!("Day3 {} {}", day3::part1(), day3::part2());
+    println!("Day4 {} {}", day4::part1(), day4::part2());
 }

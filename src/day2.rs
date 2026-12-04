@@ -65,9 +65,9 @@ fn max_distance(input: &str) -> i32 {
 
 #[cfg(test)]
 mod test {
+    /*
     use super::*;
     use crate::day2::total_distance;
-    /*
 
     #[test]
     fn sample11() {
