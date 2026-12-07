@@ -18,7 +18,7 @@ fn parse(input: &str) -> bool {
     let between = Regex::new(r"^(.*) is between (.*) and (.*)$").expect("VALID");
     let offset = Regex::new(r"^(.*) is +?(-?.*),+?(-?\d*) from (.*)$").expect("VALID");
 
-    let _ = input.lines().map(|line| {
+    let _all_points = input.lines().map(|line| {
         println!("{}", line);
         if let Some(cap )= raw.captures(line) {
 

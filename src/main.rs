@@ -3,6 +3,7 @@ mod day1;
 mod day2;
 mod day3;
 mod day4;
+mod day7;
 
 fn main() {
     //   println!("Day1 {} {}", day1::solve_1(), day1::solve_2());
