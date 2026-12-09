@@ -182,6 +182,6 @@ JWS is between PGMSJN and CSKMM
 FMB is at 12369,16581
 HGGDVW is +19,-384 from FPHVKR
 NNNBJ is between SDQ and CN";
-        assert!(parse(input));
+        assert!(!parse(input).is_empty());
     }
 }
