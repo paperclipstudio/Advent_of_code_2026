@@ -1,25 +1,21 @@
 pub fn part1() -> String {
-let input = Puzzle {
-    //seed: "rhkgtncq",
-    seed: "12345678",
-    //start: 1320,
-    start: 13,
-    length: 16
+    let input = Puzzle {
+        seed: "rhkgtncq",
+        start: 1320,
+        length: 16,
     };
-    let result = solve(&input);
-    println!("{}", &result);
+    let result = solve2(&input);
+    println!("{}", solve(&input));
     result
-
 }
 pub fn part2() -> String {
-let input = Puzzle {
-    //seed: "rhkgtncq",
-    seed: "123456789ABCDEFGHIJKLMNOP",
-    start: 100, // + 100000000000000,
-    length: 16
+    let input = Puzzle {
+        seed: "rhkgtncq",
+        start: 1320 + 100_000_000_000_000,
+        length: 16,
     };
-    let result = solve(&input);
-    println!("{}", &result);
+    let result = solve2(&input);
+    //println!("{}", &result);
     result
 }
 
@@ -42,14 +38,14 @@ fn solve(input: &Puzzle) -> String {
     let mut iter: usize = 1;
     while index < input.end() {
         (0..iter).for_each(|x| {
-            let next = result.as_str().chars().nth(iter*2 - x -2).unwrap();
+            let next = result.as_str().chars().nth(iter * 2 - x - 2).unwrap();
             result.push(next);
         });
-            index += 1;
-        println!("{}", result);
+        index += 1;
+        //println!("{}", result);
         iter += 1;
     }
-    result[input.start-1..input.end()-1].to_string()
+    result[input.start - 1..input.end() - 1].to_string()
 }
 
 fn char_at(puzzle: &Puzzle, index: usize) -> char {
@@ -57,19 +53,19 @@ fn char_at(puzzle: &Puzzle, index: usize) -> char {
         return puzzle.seed.chars().nth(index).unwrap();
     }
     let index_from_start = index - puzzle.seed.len();
-    let iter = ((1 + 8 * index_from_start).isqrt() - 1 ) / 2;
-    let iter_append_start = (iter.pow(2) + iter) / 2;
-    let iter_end = iter * 2;
-    dbg!(index, iter, iter_append_start);
-    let from = index_from_start - iter_append_start;
+    let iter = ((1 + 8 * index_from_start).isqrt() - 1) / 2;
+    let iter_append_start = (iter.pow(2) + iter) / 2 + puzzle.seed.len();
+    let iter_from_start = index - iter_append_start;
+    //dbg!(index, iter, iter_append_start, iter_from_start);
+    let from = iter + iter - iter_from_start;
     char_at(puzzle, from)
 }
 
 fn solve2(input: &Puzzle) -> String {
-    (0..input.length).map(|i| (&input, i + input.start - 1))
+    (0..input.length)
+        .map(|i| (&input, i + input.start - 1))
         .map(|(puzzle, index)| char_at(puzzle, index))
         .collect::<String>()
-
 }
 
 #[cfg(test)]
@@ -102,11 +98,22 @@ mod test {
     fn begin2() {
         let input = Puzzle {
             seed: "abcde",
-            start: 8,
-            length: 2,
+            start: 1,
+            length: 8,
         };
 
-        assert_eq!("cb", super::solve2(&input));
+        assert_eq!("abcdeacb", super::solve2(&input));
+    }
+
+    #[test]
+    fn begin5() {
+        let input = Puzzle {
+            seed: "abcde",
+            start: 6,
+            length: 3,
+        };
+
+        assert_eq!("acb", super::solve2(&input));
     }
     #[test]
     fn begin3() {
