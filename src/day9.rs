@@ -46,6 +46,21 @@ impl Cell {
             UL => 'J',
         }
     }
+
+    fn print_time(&self) -> u32 {
+        use Cell::*;
+        match self {
+            Obst => panic!(),
+            Damage => panic!(),
+            Vert => 2,
+            Hor => 3,
+            DR => 5,
+            DL => 7,
+            UR => 11,
+            UL => 13,
+        }
+
+    }
 }
 
 struct Grid {
