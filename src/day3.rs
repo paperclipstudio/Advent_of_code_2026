@@ -1,12 +1,12 @@
 use std::fs;
 
 pub fn part1() -> u32 {
-    let input = fs::read_to_string("src/day3.txt").unwrap();
+    let input = fs::read_to_string("inputs/day3.txt").unwrap();
     count_squares(&input)
 }
 
 pub fn part2() -> u32 {
-    let input = fs::read_to_string("src/day3.txt").unwrap();
+    let input = fs::read_to_string("inputs/day3.txt").unwrap();
     // 6103 too height
 
     count_squares_2(&input)

@@ -1,7 +1,7 @@
 use std::{collections::HashMap, fs};
 
 pub fn solve_1() -> i32 {
-    fs::read_to_string("src/day1.txt")
+    fs::read_to_string("inputs/day1.txt")
         .unwrap()
         .lines()
         .map(|x| x.parse::<i32>().expect("All lines should be numbers"))
@@ -30,7 +30,7 @@ pub fn solve_1() -> i32 {
 }
 
 pub fn solve_2() -> i32 {
-    let mut list = fs::read_to_string("src/day1.txt")
+    let mut list = fs::read_to_string("inputs/day1.txt")
         .unwrap()
         .lines()
         .map(|x| x.parse::<i32>().expect("All lines should be numbers"))
@@ -49,7 +49,7 @@ pub fn solve_2() -> i32 {
 // without hash map
 #[allow(dead_code)]
 pub fn solve_3() -> i32 {
-    let mut list = fs::read_to_string("src/day1.txt")
+    let mut list = fs::read_to_string("inputs/day1.txt")
         .unwrap()
         .lines()
         .map(|x| x.parse::<i32>().expect("All lines should be numbers"))

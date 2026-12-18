@@ -2,12 +2,12 @@ use std::fs;
 
 pub fn part1() -> u32 {
     // 309 too low
-    let input = fs::read_to_string("src/day4.txt").unwrap();
+    let input = fs::read_to_string("inputs/day4.txt").unwrap();
     input.lines().map(smallest).sum()
 }
 
 pub fn part2() -> u32 {
-    let input = fs::read_to_string("src/day4.txt").unwrap();
+    let input = fs::read_to_string("inputs/day4.txt").unwrap();
     smallest(&input)
 }
 

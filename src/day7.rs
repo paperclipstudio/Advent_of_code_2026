@@ -2,7 +2,7 @@ use regex::Regex;
 use std::{collections::HashMap, fs};
 
 pub fn part1() -> i32 {
-    let input = fs::read_to_string("src/day7.txt").unwrap();
+    let input = fs::read_to_string("inputs/day7.txt").unwrap();
     let all_points: Vec<Unknown> = parse(&input);
     let mut done = HashMap::<&str, Point>::new();
 

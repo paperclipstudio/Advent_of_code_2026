@@ -22,13 +22,13 @@ fn distance(a: &char, b: &char) -> i32 {
 }
 
 pub fn solve_1() -> i32 {
-    let input = fs::read_to_string("src/day2.txt").unwrap();
+    let input = fs::read_to_string("inputs/day2.txt").unwrap();
     total_distance(&input)
 }
 
 pub fn solve_2() -> i32 {
     // 6102 too high
-    let input = fs::read_to_string("src/day2.txt").unwrap();
+    let input = fs::read_to_string("inputs/day2.txt").unwrap();
     max_distance(&input)
 }
 
