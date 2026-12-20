@@ -123,6 +123,12 @@ struct Point {
     y: i32,
 }
 
+impl Point {
+    fn new(x: i32, y: i32) -> Point {
+        Point { x, y }
+    }
+}
+
 enum Point2 {
     Solid(i32, i32),
     Loose(i32, i32),
